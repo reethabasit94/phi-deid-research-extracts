@@ -1,0 +1,4 @@
+studies = {
+  "IRB-2025-0142" = { grantee_role = "DIABETES_OUTCOMES_LAB" }
+  "ED-2025-0007"  = { grantee_role = "HOSPITAL_MEDICINE_RESEARCH" }
+}
