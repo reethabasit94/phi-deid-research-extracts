@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+# source PHI, releases and keys: never committed
+data/
+releases/
+*.duckdb
+*.parquet
+*.csv.gz
+.env
+*.key
+*.pem
+# terraform state holds account details
+governance/terraform/.terraform/
+governance/terraform/*.tfstate*
+governance/terraform/*.auto.tfvars
+logs/
+*.log
