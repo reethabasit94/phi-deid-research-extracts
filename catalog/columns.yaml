@@ -1,0 +1,60 @@
+# Every column of every source table that can reach an extract, classified once.
+# An extract that touches a column not in this file is refused (fail closed): a new column added to
+# the warehouse is PHI until someone classifies it.
+#
+# class:
+#   direct:<category>  one of the 18 HIPAA Safe Harbor identifier categories (45 CFR 164.514(b)(2))
+#   date               an element of a date related to the individual (admission, birth, service, death)
+#   zip                geographic subdivision smaller than a state
+#   age                age in years (derived)
+#   quasi              not an identifier by itself, but combines with others (sex, race, ethnicity)
+#   free_text          narrative that can contain any identifier
+#   clinical           no identifying content (codes, values, units)
+#   key                internal surrogate key; released only as a study-scoped HMAC pseudonym
+version: "2025.1"
+tables:
+  patients:
+    patient_key: key
+    mrn: direct:medical_record_number
+    ssn: direct:ssn
+    first_name: direct:name
+    last_name: direct:name
+    birth_date: date
+    sex: quasi
+    race: quasi
+    ethnicity: quasi
+    street: direct:address
+    city: direct:address
+    state: quasi
+    zip: zip
+    phone: direct:phone
+    email: direct:email
+    health_plan_id: direct:health_plan_beneficiary_number
+    death_date: date
+  encounters:
+    encounter_key: key
+    patient_key: key
+    account_number: direct:account_number
+    admit_date: date
+    discharge_date: date
+    encounter_type: clinical
+    facility_code: quasi
+    attending_npi: direct:other_unique_identifier
+  diagnoses:
+    patient_key: key
+    encounter_key: key
+    icd10: clinical
+    diagnosis_date: date
+  labs:
+    patient_key: key
+    encounter_key: key
+    loinc: clinical
+    value: clinical
+    unit: clinical
+    collected_at: date
+  notes:
+    patient_key: key
+    encounter_key: key
+    note_type: clinical
+    note_date: date
+    text: free_text
