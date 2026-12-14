@@ -1,0 +1,21 @@
+# Example study request. The spec is what the IRB approved: anything not here is not released.
+study_id: IRB-2025-0142
+title: HbA1c trajectories after type 2 diabetes diagnosis
+irb_protocol: "2025-0142"
+irb_expires: 2027-06-30
+recipient: diabetes-outcomes-lab
+method: safe_harbor            # safe_harbor | expert_determination | limited_data_set
+cohort:
+  diagnosis_prefixes: [E11]    # ICD-10-CM: type 2 diabetes
+  min_age: 18
+  diagnosed_between: [2019-01-01, 2024-12-31]
+release:
+  patients: [patient_key, birth_date, sex, race, ethnicity, zip]
+  diagnoses: [patient_key, icd10, diagnosis_date]
+  labs: [patient_key, loinc, value, unit, collected_at]
+privacy:
+  quasi_identifiers: [age, sex, zip3, race]
+  k: 11                        # small-cell threshold used by many data release policies
+  l: 2
+  sensitive: icd10                # first diagnosis code: E11.9 vs E11.65 (with complications)
+  max_suppression: 0.02

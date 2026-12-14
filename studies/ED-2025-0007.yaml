@@ -1,0 +1,25 @@
+# Expert Determination: dates shifted per patient (intervals preserved), statistician sign-off on file.
+study_id: ED-2025-0007
+title: Time from admission to first HbA1c in inpatients
+irb_protocol: "2025-0007"
+irb_expires: 2027-09-30
+recipient: hospital-medicine-research
+method: expert_determination
+expert_determination:
+  reference: ED-memo-2025-03 (statistician sign-off, valid for this spec only)
+  max_shift_days: 182
+cohort:
+  diagnosis_prefixes: [E11, E10]
+  min_age: 18
+  diagnosed_between: [2020-01-01, 2024-12-31]
+release:
+  patients: [patient_key, birth_date, sex, zip]
+  encounters: [patient_key, encounter_key, admit_date, discharge_date, encounter_type]
+  labs: [patient_key, encounter_key, loinc, value, unit, collected_at]
+  notes: [patient_key, encounter_key, note_type, note_date, text]
+privacy:
+  quasi_identifiers: [age, sex, zip3]
+  k: 5
+  l: 1
+  sensitive: null
+  max_suppression: 0.05
